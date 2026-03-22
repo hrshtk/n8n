@@ -1,0 +1,681 @@
+{
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        1888,
+        256
+      ],
+      "id": "93290661-b523-4f8a-939e-d5dfdf21ea96",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I",
+          "mode": "list",
+          "cachedResultName": "Backlink BHW",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 946733639,
+          "mode": "list",
+          "cachedResultName": "Outreach",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit#gid=946733639"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2112,
+        256
+      ],
+      "id": "6d70496d-4471-4b1f-bb8c-0ebc3b05fe50",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wXRajEkpYyhEu7uU",
+          "name": "harshit.kushwaha@moretasks.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Quick Guest Post Collaboration Inquiry",
+        "message": "=<!DOCTYPE html>\n<html>\n<body style=\"margin:0; padding:0; background-color:#f4f4f4; font-family:Arial, sans-serif;\">\n\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#f4f4f4; padding:20px 0;\">\n    <tr>\n      <td align=\"center\">\n        \n        <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#ffffff; border-radius:6px; padding:30px; box-shadow:0 2px 8px rgba(0,0,0,0.05);\">\n          \n          <tr>\n            <td style=\"color:#333333; font-size:15px; line-height:1.6;\">\n              \n              <p style=\"margin:0 0 15px;\">Hi {{ $('Get row(s) in sheet').item.json.Name }},</p>\n\n              <p style=\"margin:0 0 15px;\">\n                I came across your website: {{ $('Get row(s) in sheet').item.json.Websites }} and really appreciate the quality of content you publish in the health and wellness space.\n              </p>\n\n              <p style=\"margin:0 0 15px;\">\n                I wanted to reach out and see if you accept guest posts. I create high-quality, research-backed content and would love to contribute something valuable for your audience.\n              </p>\n\n              <p style=\"margin:0 0 15px;\">\n                I’m happy to follow your guidelines and match your content style. In return, I’d appreciate a backlink within the article.\n              </p>\n\n              <p style=\"margin:0 0 20px;\">\n                Let me know if you’re open to this - I’d be happy to share samples.\n              </p>\n\n              <p style=\"margin:0;\">\n                Regards,<br>\n                Emily<br>\n              </p>\n\n            </td>\n          </tr>\n\n        </table>\n\n      </td>\n    </tr>\n  </table>\n\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2784,
+        256
+      ],
+      "id": "e90f90eb-be73-4fcd-a02b-c847ce3a00c6",
+      "name": "Send a message",
+      "webhookId": "380b0f6e-339c-4b82-88a0-6e4abda1fb51",
+      "alwaysOutputData": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "0CSFzqe7WrH3OyxK",
+          "name": "i@cms"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2336,
+        256
+      ],
+      "id": "f9a2f87c-a0da-410a-9282-dbf5f69b7d8b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I",
+          "mode": "list",
+          "cachedResultName": "Backlink BHW",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 946733639,
+          "mode": "list",
+          "cachedResultName": "Outreach",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit#gid=946733639"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $today.format('dd/MMMM/yyyy') }}",
+            "Status": "Sent",
+            "thread id": "={{ $json.threadId }}",
+            "row_number": "={{ $('Get row(s) in sheet').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "thread id",
+              "displayName": "thread id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3056,
+        256
+      ],
+      "id": "ac1142c6-c8a4-4963-9156-79a7a150b738",
+      "name": "Update Success",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wXRajEkpYyhEu7uU",
+          "name": "harshit.kushwaha@moretasks.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I",
+          "mode": "list",
+          "cachedResultName": "Backlink BHW",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 946733639,
+          "mode": "list",
+          "cachedResultName": "Outreach",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit#gid=946733639"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $today.format('dd/MMMM/yyyy') }}",
+            "Status": "Sent",
+            "thread id": "={{ $json.threadId }}",
+            "row_number": "={{ $('Get row(s) in sheet').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "thread id",
+              "displayName": "thread id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3008,
+        432
+      ],
+      "id": "26757e2f-eab1-48d6-be22-605c03733e5b",
+      "name": "Update Error",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wXRajEkpYyhEu7uU",
+          "name": "harshit.kushwaha@moretasks.com"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2560,
+        256
+      ],
+      "id": "da5aa337-3dc8-4f21-a716-b2fe317f33ee",
+      "name": "Wait",
+      "webhookId": "fbb192b4-dc58-49c7-9b5c-7b010ab5b42e"
+    },
+    {
+      "parameters": {
+        "resource": "thread",
+        "operation": "get",
+        "threadId": "={{ $('Get row(s) in sheet').item.json['thread id'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3008,
+        48
+      ],
+      "id": "ec4df9b2-ab25-4539-b647-81d73b92b46e",
+      "name": "Get a thread",
+      "webhookId": "fba2924c-1222-42cc-9064-85d0bf99ac33",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "0CSFzqe7WrH3OyxK",
+          "name": "i@cms"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 6
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2560,
+        112
+      ],
+      "id": "315151ad-8788-4023-8a19-6e1e7033d4e5",
+      "name": "Wait1",
+      "webhookId": "455f0459-7eee-46cc-8b82-3e464b442717"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2784,
+        112
+      ],
+      "id": "6a142901-edd0-4fcf-9da5-edfdbd74c1d9",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9963e6ff-2d88-413f-932a-87c33a4fedf7",
+              "leftValue": "={{ $json.messages.some(msg => msg.From && msg.From.includes('mailer-daemon@googlemail.com')) }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3248,
+        48
+      ],
+      "id": "77500642-6109-40a8-9be9-45821083dfa7",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I",
+          "mode": "list",
+          "cachedResultName": "Backlink BHW",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 946733639,
+          "mode": "list",
+          "cachedResultName": "Outreach",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit#gid=946733639"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $today.format('dd/MMMM/yyyy') }}",
+            "Status": "Delivery Status Notification (Failure)",
+            "row_number": "={{ $('Get row(s) in sheet').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "thread id",
+              "displayName": "thread id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3408,
+        48
+      ],
+      "id": "dd38d186-60ef-4327-8926-b05fc7f87a8e",
+      "name": "Update Error1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wXRajEkpYyhEu7uU",
+          "name": "harshit.kushwaha@moretasks.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "thread",
+        "operation": "addLabels",
+        "threadId": "={{ $json['thread id'] }}",
+        "labelIds": [
+          "Label_7872840626954086175"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3264,
+        256
+      ],
+      "id": "4857fa1e-4219-49aa-b7dc-1fc03e7eb1a6",
+      "name": "Add label to thread",
+      "webhookId": "dd071767-5792-4212-951a-8af2fd56fb5c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "0CSFzqe7WrH3OyxK",
+          "name": "i@cms"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Success": {
+      "main": [
+        [
+          {
+            "node": "Add label to thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Error": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a thread": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Get a thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Update Error1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Error1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add label to thread": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "55a58c0b392e6b5c1320fa753f4caecb6fb29f85bb6ad5eeff724121ab3d13b8"
+  }
+}
