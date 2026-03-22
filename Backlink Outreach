@@ -17,15 +17,15 @@
           "__rl": true,
           "value": "1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I",
           "mode": "list",
-          "cachedResultName": "Backlink BHW",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit?usp=drivesdk"
+          "cachedResultName": "Backlink Sheet",
+          "cachedResultUrl": "Backlink Sheet URL"
         },
         "sheetName": {
           "__rl": true,
           "value": 946733639,
           "mode": "list",
           "cachedResultName": "Outreach",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit#gid=946733639"
+          "cachedResultUrl": "Backlink Sheet URL 1"
         },
         "options": {}
       },
@@ -40,7 +40,7 @@
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "wXRajEkpYyhEu7uU",
-          "name": "harshit.kushwaha@moretasks.com"
+          "name": "name@email.com"
         }
       }
     },
@@ -66,7 +66,7 @@
       "credentials": {
         "gmailOAuth2": {
           "id": "0CSFzqe7WrH3OyxK",
-          "name": "i@cms"
+          "name": "Compose Email"
         }
       },
       "onError": "continueErrorOutput"
@@ -91,15 +91,15 @@
           "__rl": true,
           "value": "1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I",
           "mode": "list",
-          "cachedResultName": "Backlink BHW",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit?usp=drivesdk"
+          "cachedResultName": "Backlink Sheet",
+          "cachedResultUrl": "Backlink Sheet URL"
         },
         "sheetName": {
           "__rl": true,
           "value": 946733639,
           "mode": "list",
           "cachedResultName": "Outreach",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit#gid=946733639"
+          "cachedResultUrl": "Backlink Sheet URL 1"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -181,7 +181,7 @@
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "wXRajEkpYyhEu7uU",
-          "name": "harshit.kushwaha@moretasks.com"
+          "name": "name@email.com"
         }
       }
     },
@@ -192,15 +192,15 @@
           "__rl": true,
           "value": "1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I",
           "mode": "list",
-          "cachedResultName": "Backlink BHW",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit?usp=drivesdk"
+          "cachedResultName": "Backlink Sheet",
+          "cachedResultUrl": "Backlink Sheet URL"
         },
         "sheetName": {
           "__rl": true,
           "value": 946733639,
           "mode": "list",
           "cachedResultName": "Outreach",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit#gid=946733639"
+          "cachedResultUrl": "Backlink Sheet URL 1"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -282,7 +282,7 @@
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "wXRajEkpYyhEu7uU",
-          "name": "harshit.kushwaha@moretasks.com"
+          "name": "name@email.com"
         }
       }
     },
@@ -317,7 +317,7 @@
       "credentials": {
         "gmailOAuth2": {
           "id": "0CSFzqe7WrH3OyxK",
-          "name": "i@cms"
+          "name": "Compose Email"
         }
       }
     },
@@ -387,15 +387,15 @@
           "__rl": true,
           "value": "1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I",
           "mode": "list",
-          "cachedResultName": "Backlink BHW",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit?usp=drivesdk"
+          "cachedResultName": "Backlink Sheet",
+          "cachedResultUrl": "Backlink Sheet URL"
         },
         "sheetName": {
           "__rl": true,
           "value": 946733639,
           "mode": "list",
           "cachedResultName": "Outreach",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sLvfR997tg_Njkie_DRqqF_6Jiiw1AHczNDe4ABHG-I/edit#gid=946733639"
+          "cachedResultUrl": "Backlink Sheet URL 1"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -476,7 +476,7 @@
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "wXRajEkpYyhEu7uU",
-          "name": "harshit.kushwaha@moretasks.com"
+          "name": "name@email.com"
         }
       }
     },
@@ -501,7 +501,7 @@
       "credentials": {
         "gmailOAuth2": {
           "id": "0CSFzqe7WrH3OyxK",
-          "name": "i@cms"
+          "name": "Compose Email"
         }
       }
     }
